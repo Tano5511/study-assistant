@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Animaciones para chat */
+.message-enter {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Prose para contenido generado */
+.prose {
+  @apply text-foreground max-w-none;
+}
+.prose h1 { @apply text-2xl font-bold mt-6 mb-3; }
+.prose h2 { @apply text-xl font-semibold mt-5 mb-2; }
+.prose h3 { @apply text-lg font-medium mt-4 mb-2; }
+.prose p { @apply my-3 leading-relaxed; }
+.prose ul { @apply list-disc list-inside my-3 space-y-1; }
+.prose ol { @apply list-decimal list-inside my-3 space-y-1; }
+.prose code { @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono; }
+.prose pre { @apply bg-muted p-4 rounded-lg overflow-x-auto my-4; }
+.prose pre code { @apply bg-transparent p-0 text-sm; }
+.prose blockquote { @apply border-l-4 border-primary pl-4 italic my-4; }
+.prose a { @apply text-primary underline underline-offset-2 hover:no-underline; }
+.prose table { @apply w-full border-collapse my-4; }
+.prose th, .prose td { @apply border border-border p-2 text-left; }
+.prose th { @apply bg-muted font-semibold; }
+
+/* Citation badge */
+.citation-badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded bg-primary/10 text-primary text-xs font-medium border border-primary/20 hover:bg-primary/20 transition-colors cursor-pointer;
+}
+
+/* Flashcard flip */
+.flashcard-container {
+  perspective: 1000px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Audio player */
+.audio-waveform {
+  @apply flex items-end gap-1 h-16;
+}
+.audio-bar {
+  @apply bg-primary/50 rounded transition-all duration-100;
+}
+.audio-bar.playing {
+  @apply bg-primary animate-pulse;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-muted animate-pulse rounded;
+}
+
+/* Tooltip para citas */
+.citation-tooltip {
+  @apply absolute z-50 px-3 py-2 bg-popover border border-border rounded-lg shadow-lg text-sm max-w-xs;
+}
+
+/* Tabs */
+.tabs-trigger {
+  @apply px-4 py-2 text-sm font-medium transition-colors hover:text-foreground/80;
+}
+.tabs-trigger[data-state="active"] {
+  @apply text-foreground bg-background shadow-sm;
+}
